@@ -1,6 +1,6 @@
 # Animo
 
-Lehký přehrávač animací nad Unity **Playables API** — náhrada za Animancer Pro pro potřeby DemonDragon her. Žádný Animator Controller: stavovou logiku vlastní `eu.demondragon.statemachine`, Animo jen přehrává.
+Lehký přehrávač animací nad Unity **Playables API** - pro potřeby DemonDragon her. Stavovou logiku vlastní `eu.demondragon.statemachine`, Animo jen přehrává.
 
 ## Co umí
 
@@ -26,6 +26,6 @@ animo.Current.OnEnd = () => animo.Play(idleClip, 0.2f);
 
 ## Poznámky
 
-- `OnEnd` se volá každý frame, dokud je aktuální nesmyčkovaný klip za koncem (parita s Animancer end eventem) — handler typicky přehraje další klip, čímž volání ustane.
+- `OnEnd` se volá každý frame, dokud je aktuální nesmyčkovaný klip za koncem — handler typicky přehraje další klip, čímž volání ustane.
 - Foot IK je vypnutý (2D projekt, žádné humanoid rigy).
 - Testy: `Tests/Editor` (EditMode, NUnit) — jádro `AnimoGraph` je testovatelné bez play módu (`DirectorUpdateMode.Manual` + `graph.Evaluate`).
