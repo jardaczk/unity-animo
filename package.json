@@ -1,0 +1,22 @@
+{
+  "name": "eu.demondragon.animo",
+  "displayName": "Demondragon Animo",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "Lightweight Playables-based animation player: play clips on demand, cross-fade between them, control time/speed, get end events. No Animator Controller state machine needed. Includes RootMotion2D (Animator root motion -> Rigidbody2D).",
+  "author": {
+    "name": "DemonDragon",
+    "url": "https://github.com/jardaczk"
+  },
+  "keywords": [
+    "Animation",
+    "Playables",
+    "2D"
+  ],
+  "category": "Animation",
+  "dependencies": {
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.director": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0"
+  }
+}
