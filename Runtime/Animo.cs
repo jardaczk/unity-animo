@@ -4,9 +4,14 @@ namespace DemonDragon
 {
 	/// <summary>
 	/// Komponenta-přehrávač animací nad Playables API (náhrada za AnimancerComponent).
-	/// Animator zůstává na objektu bez controlleru — přes něj jde výstup grafu, root motion,
+	/// Animator zůstává na objektu — přes něj jde výstup grafu, root motion,
 	/// animation eventy klipů i 2D rig (SpriteSkin/SpriteResolver). Animo do něj hraje
 	/// vlastním PlayableGraphem (<see cref="AnimoGraph"/>).
+	/// <para>
+	/// Animator Controller v Animatoru smí zůstat přiřazený — Animation window bez něj
+	/// neumí klipy na objektu editovat. V runtime ho ale Animo při <see cref="OnEnable"/>
+	/// odstraní, dřív než vznikne graf: dva zdroje animace na jednom Animatoru by se přebíjely.
+	/// </para>
 	/// </summary>
 	[RequireComponent(typeof(Animator))]
 	[DisallowMultipleComponent]
@@ -25,7 +30,15 @@ namespace DemonDragon
 
 		void OnEnable()
 		{
-			graph ??= new AnimoGraph(GetComponent<Animator>(), name);
+			var animator = GetComponent<Animator>();
+
+			// Před vytvořením grafu, ne po něm: přiřazení controlleru Animator rebinduje,
+			// a rebind po AnimationPlayableOutput.Create by mohl výstup grafu odvázat.
+			// Podmíněně, protože i zápis null do prázdného pole rebind spouští.
+			if (animator.runtimeAnimatorController != null)
+				animator.runtimeAnimatorController = null;
+
+			graph ??= new AnimoGraph(animator, name);
 			if (!graph.Graph.IsPlaying()) graph.Graph.Play();
 		}
 

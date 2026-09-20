@@ -1,7 +1,7 @@
 {
   "name": "eu.demondragon.animo",
   "displayName": "Demondragon Animo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "unity": "6000.0",
   "description": "Lightweight Playables-based animation player: play clips on demand, cross-fade between them, control time/speed, get end events. No Animator Controller state machine needed. Includes RootMotion2D (Animator root motion -> Rigidbody2D).",
   "author": {
