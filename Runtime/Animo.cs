@@ -23,6 +23,8 @@ namespace DemonDragon
 		/// <summary>Jádro grafu — pro testy a pokročilé použití.</summary>
 		public AnimoGraph Graph => graph;
 		public ClipState Current => graph?.Current;
+		/// <inheritdoc cref="AnimoGraph.ReverseLoopWrapped"/>
+		public bool ReverseLoopWrapped => graph != null && graph.ReverseLoopWrapped;
 
 		public ClipState Play(AnimationClip clip, float fadeDuration = 0f) => graph.Play(clip, fadeDuration);
 		public ClipState Play(AnimoClip definition) => graph.Play(definition);

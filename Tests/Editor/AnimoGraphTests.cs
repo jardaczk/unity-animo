@@ -185,6 +185,25 @@ namespace DemonDragon.Tests
 		}
 
 		[Test]
+		public void LoopingReverse_ReportsTheWrap_ForOneTickOnly()
+		{
+			var loop = MakeClip("Loop", loop: true);
+			try
+			{
+				var s = graph.Play(loop);
+				s.NormalizedTime = 0.5f;
+				s.Speed = -1f;
+				Step(0.3f);
+				Assert.IsFalse(graph.ReverseLoopWrapped, "0.5 → 0.2, no wrap");
+				Step(0.3f);
+				Assert.IsTrue(graph.ReverseLoopWrapped, "0.2 → 0.9 wrapped; its root delta is a stride forward");
+				Step(0.3f);
+				Assert.IsFalse(graph.ReverseLoopWrapped, "only the tick that wrapped");
+			}
+			finally { Object.DestroyImmediate(loop); }
+		}
+
+		[Test]
 		public void TimeOffset_SetAndGet()
 		{
 			var s = graph.Play(clipA);

@@ -17,6 +17,7 @@ namespace DemonDragon
 
 		Rigidbody2D rb;
 		Animator animator;
+		Animo animo;
 		ApplyMode mode;
 		Action applyStrategy;
 
@@ -57,11 +58,28 @@ namespace DemonDragon
 		{
 			rb = GetComponent<Rigidbody2D>();
 			animator = GetComponent<Animator>();
+			TryGetComponent(out animo);
 		}
+
+		// Posun něčeho, co postavu veze (pohyblivá plošina), který ještě čeká na připočtení.
+		Vector2 carry;
+
+		/// <summary>
+		/// Přidá k root motion posun navíc, ve světových jednotkách. Režim <see cref="ApplyMode.VelocityXY"/>
+		/// ho celý spotřebuje v nejbližším fyzikálním kroku; do té doby čeká, takže nezáleží na pořadí skriptů.
+		/// </summary>
+		public void AddCarry(Vector2 displacement) => carry += displacement;
+
+		/// <summary>Zahodí nespotřebovaný posun z <see cref="AddCarry"/>.</summary>
+		public void ClearCarry() => carry = Vector2.zero;
 
 		void RootMotionXY() => rb.MovePosition(rb.position + deltaPosition);
 		void VelocityX() => rb.linearVelocityX = rootVelocity.x;
-		void VelocityXY() => rb.linearVelocity = rootVelocity;
+		void VelocityXY()
+		{
+			rb.linearVelocity = rootVelocity + carry / Time.fixedDeltaTime;
+			carry = Vector2.zero;
+		}
 
 		// --- Proč ne animator.velocity ---
 		// Tady dřív stálo `animator.velocity / Time.timeScale` a to dělení nebylo omyl — bez něj se při
@@ -89,6 +107,9 @@ namespace DemonDragon
 
 		void OnAnimatorMove()
 		{
+			// Krok zpět přes začátek smyčky: delta je celý cyklus dopředu. Snímek se vynechá, takže
+			// fyzika drží poslední rychlost — couvání pokračuje plynule (např. ustupující mág).
+			if (animo != null && animo.ReverseLoopWrapped) return;
 			deltaPosition += (Vector2)animator.deltaPosition;
 			deltaTime += Time.deltaTime;
 		}

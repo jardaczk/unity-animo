@@ -69,9 +69,19 @@ namespace DemonDragon
 			return state;
 		}
 
+		/// <summary>
+		/// V tomhle snímku se některý klip hraný pozpátku přetočil přes začátek smyčky. Root delta
+		/// animátoru je pak nesmysl (celý krok dopředu místo kousku dozadu) a nesmí se použít.
+		/// Platí od <see cref="Tick"/> do dalšího Ticku.
+		/// </summary>
+		public bool ReverseLoopWrapped { get; private set; }
+
+		internal void MarkReverseLoopWrap() => ReverseLoopWrapped = true;
+
 		/// <summary>Posune prolínačky a end-eventy o dt. Volat jednou za frame (dělá Animo.Update).</summary>
 		public void Tick(float deltaTime)
 		{
+			ReverseLoopWrapped = false;
 			if (current == null) return;
 			foreach (var s in states) s.IntegrateReverse(deltaTime);
 			if (current.Weight < 1f)

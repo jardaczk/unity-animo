@@ -86,7 +86,13 @@ namespace DemonDragon
 		{
 			if (!IsValid || speed >= 0f) return;
 			float t = Time + speed * deltaTime;
-			if (IsLooping) { if (t < 0f) t += Length; }   // smyčka: drž čas v [0, Length)
+			if (IsLooping)
+			{
+				// smyčka: drž čas v [0, Length). Skok z 0 na konec ale animátor čte jako celý krok
+				// *dopředu* (kořen z konce cyklu mínus kořen ze začátku), proto to graf ohlásí a
+				// RootMotion2D tenhle snímek zahodí.
+				if (t < 0f) { t += Length; owner.MarkReverseLoopWrap(); }
+			}
 			else t = Mathf.Max(0f, t);                    // jednorázový klip: zastav na začátku
 			Time = t;
 		}

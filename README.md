@@ -29,3 +29,4 @@ animo.Current.OnEnd = () => animo.Play(idleClip, 0.2f);
 - `OnEnd` se volá každý frame, dokud je aktuální nesmyčkovaný klip za koncem — handler typicky přehraje další klip, čímž volání ustane.
 - Foot IK je vypnutý (2D projekt, žádné humanoid rigy).
 - Testy: `Tests/Editor` (EditMode, NUnit) — jádro `AnimoGraph` je testovatelné bez play módu (`DirectorUpdateMode.Manual` + `graph.Evaluate`).
+- Smyčkový klip pozpátku (`Speed < 0`) se přetáčí ručně; ve snímku přetočení je `ReverseLoopWrapped` true a `RootMotion2D` jeho root deltu zahodí (od 1.2.1). Bez toho byl každý cyklus couvání jeden skok o celý krok dopředu.
